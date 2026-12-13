@@ -10,7 +10,11 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-## Publish on GitHub Pages
+## Deploy on Vercel
+
+The repo is connected to Vercel, which deploys every push to `main`. `vercel.json` tells Vercel this is a static site: no framework, no install and no build, so it serves the files at the repo root as they are.
+
+## Publish on GitHub Pages (alternative)
 
 1. Create a public repo, for example `maneeporn.github.io` (or any name).
 2. Push this folder to the `main` branch.
