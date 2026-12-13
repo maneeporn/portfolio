@@ -1,75 +1,36 @@
-# Nuxt 3 Minimal Starter
+# Bowwie's portfolio
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A one-page static site: `index.html` holds all the HTML, CSS and JavaScript. No build step.
 
-## Setup
+## Run it locally
 
-Make sure to install the dependencies:
+Open `index.html` in a browser, or serve the folder:
 
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+```sh
+python3 -m http.server 8000
 ```
 
-## Development Server
+## Publish on GitHub Pages
 
-Start the development server on `http://localhost:3000`:
+1. Create a public repo, for example `maneeporn.github.io` (or any name).
+2. Push this folder to the `main` branch.
+3. In the repo, go to **Settings → Pages**, set **Source** to *Deploy from a branch*, branch `main`, folder `/ (root)`.
+4. The site appears at `https://<username>.github.io/` (or `https://<username>.github.io/<repo>/`) within a minute or two.
 
-```bash
-# npm
-npm run dev
+## Use your own domain
 
-# pnpm
-pnpm run dev
+1. Add a file named `CNAME` to the repo root containing only your domain, for example:
 
-# yarn
-yarn dev
+   ```
+   maneeporn.dev
+   ```
 
-# bun
-bun run dev
-```
+2. At your domain registrar, add DNS records:
+   - Apex domain (`maneeporn.dev`): four `A` records pointing to
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `www` subdomain: a `CNAME` record pointing to `<username>.github.io`
+3. Back in **Settings → Pages**, enter the domain under **Custom domain**, wait for the DNS check, then tick **Enforce HTTPS**.
 
-## Production
+## Things to update
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- `og:` tags in `<head>` if you add a preview image.
